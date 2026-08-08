@@ -1,0 +1,109 @@
+# FIFO Simulation Results
+
+## Simulator
+
+The FIFO was simulated using:
+
+* Icarus Verilog
+* GTKWave
+
+## Compilation
+
+```bash
+iverilog -o fifo_sim rtl/sync_fifo.v tb/sync_fifo_tb.v
+```
+
+## Run Simulation
+
+```bash
+vvp fifo_sim
+```
+
+## Expected Results
+
+```text
+----------------------------------------
+FIFO CONTROLLER SIMULATION
+----------------------------------------
+PASS: FIFO is empty after reset
+
+Writing data into FIFO...
+PASS: FIFO contains data
+
+Reading data from FIFO...
+PASS: Read data = 11, Expected = 11
+PASS: Read data = 22, Expected = 22
+PASS: Read data = 33, Expected = 33
+PASS: Read data = 44, Expected = 44
+
+PASS: FIFO is empty after reading all data
+
+Filling FIFO...
+PASS: FIFO full flag asserted
+
+----------------------------------------
+PASS COUNT = 8
+FAIL COUNT = 0
+----------------------------------------
+ALL TESTS PASSED
+```
+
+## Waveform
+
+The testbench generates:
+
+```text
+fifo.vcd
+```
+
+Open the waveform using:
+
+```bash
+gtkwave fifo.vcd
+```
+
+## Important Signals
+
+```text
+clk
+reset
+wr_en
+rd_en
+din
+dout
+full
+empty
+wr_ptr
+rd_ptr
+count
+```
+
+## Expected Behavior
+
+The waveform should demonstrate:
+
+```text
+RESET
+  ↓
+EMPTY
+  ↓
+WRITE 11
+  ↓
+WRITE 22
+  ↓
+WRITE 33
+  ↓
+WRITE 44
+  ↓
+READ 11
+  ↓
+READ 22
+  ↓
+READ 33
+  ↓
+READ 44
+  ↓
+EMPTY
+```
+
+The FIFO should preserve the order of the written data.
